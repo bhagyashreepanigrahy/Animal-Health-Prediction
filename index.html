@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animal Wellness Center</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="navbar">
+    <div class="logo">🐾 <span>VetCare</span></div>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Our Contact</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li id="profileNavItem" style="display:none;"><a href="#" id="profileBtn">Profile</a></li>
+    </ul>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Animal <span>Wellness</span> Center</h1>
+      <p>We care for your pets with love, compassion, and innovation.</p>
+      <div class="btn-group">
+        <button id="loginBtn" class="btn primary">Log In</button>
+        <button id="signupBtn" class="btn secondary">Sign Up</button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="cat.jpg" alt="Cute Cat" />
+    </div>
+  </section>
+<!-- PREDICTION BUTTON -->
+<section class="prediction-section">
+  <button id="predict-btn" class="primary-btn">Make Prediction</button>
+</section>
+
+<!-- PREDICTION FORM SECTION -->
+<section id="prediction-form-section" class="prediction-form-section" style="display: none;">
+  <div class="form-container">
+    <h2>Animal Health Prediction</h2>
+    
+    <!-- Form Input Fields -->
+    <div id="prediction-form-inputs">
+      <form id="predictionForm">
+        <div class="form-group">
+          <label for="animalType">Animal Type</label>
+          <select id="animalType" name="animalType" required>
+            <option value="" disabled selected>Select Animal Type</option>
+            <option value="cat">Cat</option>
+            <option value="dog">Dog</option>
+            <option value="cow">Cow</option>
+            <option value="horse">Horse</option>
+            <option value="rabbit">Rabbit</option>
+            <option value="sheep">Sheep</option>
+            <option value="goat">Goat</option>
+            <option value="pig">Pig</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="breed">Breed</label>
+          <select id="breed" name="breed" required disabled>
+            <option value="" disabled selected>Select Animal Type First</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="gender">Gender</label>
+          <select id="gender" name="gender" required>
+            <option value="" disabled selected>Select Gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="age">Age (Optional)</label>
+          <input type="number" id="age" name="age" min="1" placeholder="Enter age in years">
+        </div>
+
+        <div class="form-group">
+          <label for="weight">Weight (kg)</label>
+          <input type="number" id="weight" name="weight" min="1" step="0.1" required placeholder="Enter weight in kg">
+        </div>
+
+        <div class="form-group">
+          <label for="duration">Duration of Symptoms (days)</label>
+          <input type="number" id="duration" name="duration" min="1" required placeholder="Enter duration in days">
+        </div>
+
+        <div class="form-group">
+          <label>Symptoms</label>
+          <div class="symptoms-grid">
+            <div class="symptom-item">
+              <label for="appetiteLoss">Appetite Loss</label>
+              <select id="appetiteLoss" name="appetiteLoss" required>
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+            <div class="symptom-item">
+              <label for="vomiting">Vomiting</label>
+              <select id="vomiting" name="vomiting" required>
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+            <div class="symptom-item">
+              <label for="diarrhea">Diarrhea</label>
+              <select id="diarrhea" name="diarrhea" required>
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+            <div class="symptom-item">
+              <label for="coughing">Coughing</label>
+              <select id="coughing" name="coughing" required>
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+            <div class="symptom-item">
+              <label for="laboredBreathing">Labored Breathing</label>
+              <select id="laboredBreathing" name="laboredBreathing" required>
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+            <div class="symptom-item">
+              <label for="lameness">Lameness</label>
+              <select id="lameness" name="lameness" required>
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+            <div class="symptom-item">
+              <label for="skinLesions">Skin Lesions</label>
+              <select id="skinLesions" name="skinLesions" required>
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+            <div class="symptom-item">
+              <label for="nasalDischarge">Nasal Discharge</label>
+              <select id="nasalDischarge" name="nasalDischarge" required>
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+            <div class="symptom-item">
+              <label for="eyeDischarge">Eye Discharge</label>
+              <select id="eyeDischarge" name="eyeDischarge" required>
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="bodyTemperature">Body Temperature</label>
+          <select id="bodyTemperature" name="bodyTemperature" required>
+            <option value="" disabled selected>Select Temperature</option>
+            <option value="normal">Normal</option>
+            <option value="high">High</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="heartRate">Heart Rate</label>
+          <select id="heartRate" name="heartRate" required>
+            <option value="" disabled selected>Select Heart Rate</option>
+            <option value="normal">Normal</option>
+            <option value="high">High</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+
+        <div class="form-buttons">
+          <button type="submit" class="btn primary">Predict Disease</button>
+          <button type="button" id="cancel-prediction" class="btn secondary">New Prediction</button>
+        </div>
+      </form>
+    </div>
+    
+    <!-- Thank You Message (Initially Hidden) -->
+    <div id="thank-you-message" class="thank-you-content" style="display: none;">
+      <h2>🎯 Prediction Complete!</h2>
+      <div id="prediction-result">
+        <p id="prediction-text">Processing prediction...</p>
+      </div>
+      <button id="new-prediction-btn" class="btn primary">Make New Prediction</button>
+    </div>
+  </div>
+</section>
+
+
+  <!-- SERVICES SECTION -->
+  <section id="services" class="services">
+    <h2 class="section-title">Our Services</h2>
+    <div class="services-container">
+
+      <!-- Service 1 -->
+      <div class="service-card">
+        <div class="icon">🧬</div>
+        <h3>Disease Prediction</h3>
+        <p>Upload or input animal symptoms (e.g., fever, loss of appetite, fatigue). The system predicts the most probable disease using machine learning and displays the disease name.</p>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service-card">
+        <div class="icon">☁️</div>
+        <h3>Health Record Management</h3>
+        <p>Allows users to store and view past health records of animals, including vaccination history, previous treatments, and test reports.</p>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="service-card">
+        <div class="icon">🧠</div>
+        <h3>AI Learning & Insights</h3>
+        <p>Provides data-driven insights on disease patterns and helps identify how environmental or nutritional factors affect animal health.</p>
+      </div>
+
+    </div>
+  </section>
+  <!-- CONTACT US SECTION -->
+<section id="contact" class="contact">
+  <h2 class="section-title">Contact Us</h2>
+  <div class="contact-container">
+
+    <!-- Contact Info -->
+    <div class="contact-info">
+      <div class="info-item">
+        <h3>🏢 Address</h3>
+        <p>VetCare Animal Wellness Center<br>
+        123 Pet Street, Greenfield, NY 10001</p>
+      </div>
+      <div class="info-item">
+        <h3>📞 Phone</h3>
+        <p>+1 234 567 8901<br>+1 234 567 8902 (Emergency)</p>
+      </div>
+      <div class="info-item">
+        <h3>✉️ Email</h3>
+        <p>support@vetcare.com<br>info@vetcare.com</p>
+      </div>
+      <div class="info-item">
+        <h3>⏰ Working Hours</h3>
+        <p>Mon – Fri: 9:00 AM – 6:00 PM<br>Sat: 10:00 AM – 2:00 PM<br>Sun: Closed</p>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="contact-form">
+      <form id="contactForm">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <input type="tel" placeholder="Your Phone (Optional)">
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn primary full">Send Message</button>
+        <p id="contactMessage" class="thankyou-message"></p>
+      </form>
+    </div>
+
+  </div>
+
+
+</section>
+
+<!-- ABOUT US SECTION -->
+<section id="about" class="about">
+  <h2 class="section-title">About Us</h2>
+  <div class="about-container">
+
+    <!-- About Text -->
+    <div class="about-text">
+      <p class="intro">
+        At <span class="vet-color">VetPredict</span>, we are dedicated to improving animal health through data-driven insights and innovative AI-powered disease prediction. Our mission is to ensure every animal receives timely care, even before symptoms become severe.
+      </p>
+      <p class="vision">
+        Our vision is a world where animal wellness is predictable, manageable, and optimized through intelligent solutions.
+      </p>
+      <p class="services-summary">
+        From predicting diseases using machine learning 🧬 to maintaining comprehensive health records ☁️, and providing AI-driven insights 🧠, we empower pet owners and veterinarians with actionable information.
+      </p>
+      <p class="why-us">
+        Our system combines the latest AI technology with veterinary expertise, offering accurate predictions, easy-to-use health management tools, and personalized insights tailored for each animal.
+      </p>
+    </div>
+
+    <!-- Optional Image -->
+    <div class="about-image">
+      <img src="dog.jpg" alt="Animal Care" />
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- LOGIN MODAL -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <span class="close" data-close="loginModal">&times;</span>
+      <h2>Log In</h2>
+      <form id="loginForm">
+        <input type="text" placeholder="Username or Email" required />
+        <input type="password" placeholder="Password" required />
+        <button type="submit" class="btn primary full">Log In</button>
+        <p class="switch">Don’t have an account? <a href="#" id="openSignup">Sign Up</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- SIGNUP MODAL -->
+  <div class="modal" id="signupModal">
+    <div class="modal-content">
+      <span class="close" data-close="signupModal">&times;</span>
+      <h2>Sign Up</h2>
+      <form id="signupForm">
+        <input type="text" id="signupUsername" placeholder="Username" required />
+        <input type="email" placeholder="Email" required />
+        <input type="password" id="signupPass" placeholder="Password" required />
+        <input type="password" id="confirmPass" placeholder="Confirm Password" required />
+        <button type="submit" class="btn primary full">Sign Up</button>
+      </form>
+      <p id="signupMessage" class="thankyou-message"></p>
+      <p class="switch">Already have an account? <a href="#" id="openLogin">Log In</a></p>
+    </div>
+  </div>
+
+  <!-- PROFILE MODAL -->
+  <div class="modal" id="profileModal">
+    <div class="modal-content">
+      <span class="close" data-close="profileModal">&times;</span>
+      <h2>User Profile</h2>
+      <p id="profileName"></p>
+      <button class="btn primary full" id="viewHistoryBtn">View Prediction History</button>
+    </div>
+  </div>
+
+  <!-- HISTORY MODAL -->
+  <div class="modal" id="historyModal">
+    <div class="modal-content" style="max-width: 900px;">
+      <span class="close" data-close="historyModal">&times;</span>
+      <h2>Prediction History</h2>
+      <div id="historyCards" class="history-list"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+MONGO_URI = 'mongodb://localhost:27017/'
+MONGO_DB_NAME = 'animal_health_db'
+
+
+
+
+
